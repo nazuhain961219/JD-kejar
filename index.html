@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5fb"><title>Kejar-Kejar di Jabatan Dasar · JD Arena</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header class="top"><div class="wrap mast">
+ <a href="/" class="brand"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>JD<span class="purple"> ARENA</span><small>JABATAN DASAR · PTPTN</small></span></a>
+ <nav><button class="text-btn" data-open="help"><span aria-hidden="true">ⓘ</span> Cara Main</button><button id="sound" class="sound" aria-label="Bunyi dimatikan" title="Bunyi dimatikan">♬</button></nav>
+</div></header>
+<main class="wrap">
+ <section id="home">
+  <div class="hero">
+   <div class="hero-copy"><div class="eyebrow"><span></span> PERMAINAN ARKED MULTIPLAYER</div>
+    <h1>KEJAR-<br>KEJAR <b>✦</b></h1><h2>DI JABATAN DASAR</h2>
+    <p>Kejar Mata, Elak Halangan, Takluki Arena!</p>
+    <div class="hero-actions"><button class="primary" data-open="create"><span>＋</span> Cipta Bilik</button><button class="secondary" data-open="join"><span>⇥</span> Sertai Bilik</button></div>
+    <div class="hero-meta"><span>◉ &nbsp; Sehingga 15 pemain</span><span>◷ &nbsp; 3, 5 atau 10 minit</span></div>
+   </div>
+   <div class="hero-art" aria-hidden="true">
+    <div class="art-top"><span><i></i> JD ARENA</span><span>◆ &nbsp; OPERASI PEJABAT</span></div>
+    <canvas id="illustration" width="1000" height="730"></canvas>
+    <span class="point point-gold">✦ &nbsp;+50</span><span class="point point-aqua">✦ &nbsp;+10</span><span class="point point-pink">◆ &nbsp;+100</span>
+    <div class="art-bottom"><span>✧</span><span>✧</span><span>✧</span></div>
+   </div>
+  </div>
+  <section class="maps-section" aria-labelledby="map-heading">
+   <div class="section-head"><div><div class="eyebrow"><span></span> PILIH MEDAN PERMAINAN</div><h2 id="map-heading">Terokai JD Arena</h2></div></div>
+   <div id="mapcards" class="cards"></div>
+  </section>
+ </section>
+ <section id="session" hidden></section>
+</main>
+<footer class="wrap footer"><span>JD Arena <b>·</b> Jabatan Dasar, PTPTN</span><button class="text-btn" data-open="help">Cara Main</button></footer>
+<dialog id="help" class="modal"><div class="dialog-head"><div><div class="eyebrow"><span></span> PANDUAN PEMAIN</div><h2>Cara Main</h2></div><button class="close" data-close aria-label="Tutup">×</button></div>
+ <ol><li>Sertai bilik dengan kod enam aksara atau imbas kod QR hos.</li><li>Gunakan kekunci anak panah, WASD atau pad arah pada skrin.</li><li>Kutip 5 JD Points biasa, kemudian ambil bendera hijau untuk menebus Misi Khas JD.</li><li>Ambil Pecutan untuk bergerak lebih pantas. Perisai menyerap satu perangkap sebelum luput.</li><li>Kumpul mata tertinggi sebelum masa tamat untuk menjadi Jaguh Jabatan Dasar.</li></ol><div id="legend" class="legend"></div>
+</dialog>
+<dialog id="create" class="modal"><form id="create-form"><div class="dialog-head"><div><div class="eyebrow"><span></span> HOS PERMAINAN</div><h2>Cipta Bilik</h2></div><button type="button" class="close" data-close aria-label="Tutup">×</button></div>
+ <label for="create-map">Peta arena</label><select id="create-map" name="map"></select>
+ <label for="create-time">Tempoh permainan</label><select id="create-time" name="minutes"><option value="3">3 minit</option><option value="5">5 minit</option><option value="10">10 minit</option></select>
+ <p class="error" role="alert"></p><button class="primary wide">Cipta Bilik</button>
+</form></dialog>
+<dialog id="join" class="modal"><form id="join-form"><div class="dialog-head"><div><div class="eyebrow"><span></span> MASUK KE ARENA</div><h2>Sertai Bilik</h2></div><button type="button" class="close" data-close aria-label="Tutup">×</button></div>
+ <label for="room-code">Kod bilik</label><input id="room-code" name="code" placeholder="ABC234" maxlength="6" minlength="6" required autocomplete="off" autocapitalize="characters" spellcheck="false">
+ <label for="nickname">Nama panggilan</label><input id="nickname" name="name" maxlength="20" required autocomplete="nickname" placeholder="Nama anda">
+ <fieldset><legend>Pilih avatar</legend><div id="avatar-picks" class="avatar-picks"></div></fieldset>
+ <p class="error" role="alert"></p><button class="primary wide">Sertai Bilik</button>
+</form></dialog>
+<script src="/socket.io/socket.io.js"></script><script type="module" src="/app.js"></script>
+</body></html>
