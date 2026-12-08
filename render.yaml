@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: jd-kejar
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev && mkdir -p public && cp index.html app.js art.js maps.js style.css outfit.woff2 space-grotesk.woff2 OFL-*.txt public/
+    startCommand: npm start
+    healthCheckPath: /health
